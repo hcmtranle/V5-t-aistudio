@@ -1,0 +1,8 @@
+{
+  "name": "Remix Final Phần mềm Xếp Thời khoá biểu Tiểu học V5 (ổn)",
+  "description": "Phần mềm xếp thời khoá biểu tiểu học thông minh, hỗ trợ tự động xếp lịch, quản lý giáo viên, lớp học và xuất Excel/PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
