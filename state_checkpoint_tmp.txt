@@ -1,0 +1,31 @@
+--- STATE CHECKPOINT ---
+[BẢNG QUY TẮC]
+1. Không trùng giờ GV (R01)
+2. K1-2: 35 tiết (không Tiết 8); K3: 40 tiết (37 thật + 3 Tự học); K4-5: 40 tiết (39 thật + 1 Tự học) (R02).
+3. Chào cờ sáng T2(T1). Cấm Tiếng Anh/IC3 sáng T2(T2) (R03).
+4. HĐTN(CĐ) ưu tiên T4 (hoặc T3, T5) (R04).
+5. HĐTN(SHL) cố định chiều T6 (R05).
+6. Môn liên kết (IC3, STEM, Toán TD, KNS, CDS) chỉ xếp chiều; TA(BN) & TA(T-K) được phép Sáng/Chiều (R06).
+7. Tiếng Anh tối đa 2 tiết/ngày (R07).
+8. Tiếng Anh cùng ngày phải liền tiết (R08).
+9. IC3 chiều liền tiết, cấm cùng ngày Tin học (R09).
+10. Tiếng Việt: K1(12t), K2(10t), K3-5(7t) (R10).
+11. Tiếng Việt hiện diện đủ 5 ngày (R11).
+12. Toán tối đa 1 tiết/ngày (R12).
+13. Môn 2 tiết/tuần (TNXH, GDTC, KH, LSĐL...) phải giãn cách >= 2 ngày (R13).
+14. Môn liên kết rải đều các thứ, không dồn cục (R14).
+15. Không vượt tải Giáo viên Pool liên kết (R15).
+16. Toán/TV ưu tiên đầu sáng (R16).
+17. 2 tiết TV cùng ngày phải liền nhau (R17).
+18. Khối 3-5: Ưu tiên 2 tiết TV vào Thứ 2 & Thứ 4 (R18).
+19. KH/TNXH/LSĐL xếp sau Toán/TV trong ngày (R19).
+20. Tự học xếp chiều, Khối 3 tối đa 1 tiết/ngày (R20).
+
+[PHIÊN BẢN CODE HIỆN TẠI]
+- `list_all_conflicts.ts` phát hiện 93 lỗi.
+- `cleanScheduleGenerator.ts` đang hardcode toàn bộ các tiết, bỏ quên môn LSĐL (K4-5) và nhầm lẫn mã môn Tự học -> dẫn tới lỗi thiếu định mức môn học. Gây trùng lặp giáo viên vì gán cứng.
+
+[VẤN ĐỀ CÒN MỞ / CHƯA GIẢI QUYẾT]
+- Cần sửa lại `initialData.ts` (Mã môn `CLB` -> `Tự học`, Khối 3 có 3 tiết Tự học).
+- Cần thay thế toàn bộ file `cleanScheduleGenerator.ts` bằng Thuật toán Lập lịch động (Constraint-Satisfaction) kết hợp Teacher Pool Manager để 100% không còn xung đột. Chờ Thầy duyệt để bắt đầu viết code.
+--- END CHECKPOINT ---

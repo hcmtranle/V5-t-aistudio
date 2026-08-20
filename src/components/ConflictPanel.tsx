@@ -25,6 +25,7 @@ interface ConflictPanelProps {
   subjects: Subject[];
   teachers: Teacher[];
   onAutoFix: () => void;
+  hideAutoFix?: boolean;
 }
 
 export const ConflictPanel: React.FC<ConflictPanelProps> = ({
@@ -33,6 +34,7 @@ export const ConflictPanel: React.FC<ConflictPanelProps> = ({
   subjects,
   teachers,
   onAutoFix,
+  hideAutoFix = false,
 }) => {
   const [filterCategory, setFilterCategory] = useState<'all' | 'hard' | 'soft' | 'issues'>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -136,13 +138,15 @@ export const ConflictPanel: React.FC<ConflictPanelProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-end">
-            <button
-              onClick={onAutoFix}
-              className="flex items-center justify-center space-x-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm rounded-2xl transition-all shadow-lg shadow-emerald-950/50 hover:scale-[1.02] active:scale-[0.98] w-full sm:w-auto"
-            >
-              <Zap className="w-4 h-4 text-amber-300 fill-amber-300" />
-              <span>Tự Động Sinh Lịch Chuẩn 100%</span>
-            </button>
+            {!hideAutoFix && (
+              <button
+                onClick={onAutoFix}
+                className="flex items-center justify-center space-x-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm rounded-2xl transition-all shadow-lg shadow-emerald-950/50 hover:scale-[1.02] active:scale-[0.98] w-full sm:w-auto"
+              >
+                <Zap className="w-4 h-4 text-amber-300 fill-amber-300" />
+                <span>Tự Động Sinh Lịch Chuẩn 100%</span>
+              </button>
+            )}
           </div>
         </div>
 

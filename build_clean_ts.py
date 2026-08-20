@@ -1,0 +1,47 @@
+import subprocess
+import json
+
+def build_schedule_code():
+    code_lines = []
+    code_lines.append('import { initialClasses, initialSubjects, initialTeachers } from "../data/initialData";')
+    code_lines.append('import { ScheduleSlot, Subject } from "../types";')
+    code_lines.append('')
+    code_lines.append('interface Cell {')
+    code_lines.append('  s: string;')
+    code_lines.append('  t?: string;')
+    code_lines.append('}')
+    code_lines.append('')
+    code_lines.append('type TimetableGrid = { [clsId: string]: { [day: number]: { [period: number]: Cell } } };')
+    code_lines.append('')
+    code_lines.append('export function generatePristineSchedule(): ScheduleSlot[] {')
+    code_lines.append('  const grid: TimetableGrid = {};')
+    code_lines.append('  for (const c of initialClasses) {')
+    code_lines.append('    grid[c.id] = { 2: {}, 3: {}, 4: {}, 5: {}, 6: {} };')
+    code_lines.append('  }')
+    code_lines.append('')
+    code_lines.append('  const subMap = new Map<string, Subject>();')
+    code_lines.append('  initialSubjects.forEach(s => { subMap.set(s.code, s); subMap.set(s.id, s); });')
+    code_lines.append('')
+    code_lines.append('  const gvcn = (cId: string) => `t_gvcn_${cId.replace("cls_", "")}`;')
+    code_lines.append('  const place = (cId: string, d: number, p: number, sCode: string, tId?: string) => {')
+    code_lines.append('    if (!subMap.has(sCode)) throw new Error(`Unknown subject ${sCode}`);')
+    code_lines.append('    if (grid[cId][d]?.[p]) {')
+    code_lines.append('      throw new Error(`Duplicate slot ${cId} Day ${d} P${p}: existing ${grid[cId][d][p].s}, new ${sCode}`);')
+    code_lines.append('    }')
+    code_lines.append('    grid[cId][d][p] = { s: sCode, t: tId };')
+    code_lines.append('  };')
+    code_lines.append('')
+    code_lines.append('  // 1. Chào cờ & SHL cho 29 lớp')
+    code_lines.append('  for (const c of initialClasses) {')
+    code_lines.append('    place(c.id, 2, 1, "HĐTN(CC)", "t_tpt_nhi");')
+    code_lines.append('    if (c.grade <= 2) {')
+    code_lines.append('      place(c.id, 6, 7, "HĐTN(SHL)", gvcn(c.id));')
+    code_lines.append('    } else {')
+    code_lines.append('      place(c.id, 6, 8, "HĐTN(SHL)", gvcn(c.id));')
+    code_lines.append('    }')
+    code_lines.append('  }')
+    code_lines.append('')
+
+    return code_lines
+
+print("Builder initialized.")

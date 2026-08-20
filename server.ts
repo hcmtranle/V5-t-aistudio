@@ -30,10 +30,25 @@ async function startServer() {
 Bạn là chuyên gia cố vấn xếp thời khóa biểu tiểu học Việt Nam.
 Trường: ${schoolInfo?.name || "Tiểu học Nguyễn An Khương"}, Năm học: ${schoolInfo?.year || "2025-2026"}.
 Nhiệm vụ của bạn:
-1. Phân tích lịch dạy, phát hiện xung đột (trùng giáo viên, trùng phòng, quá tải tiết/ngày).
-2. Đưa ra gợi ý hoán đổi cụ thể (ví dụ: Chuyển tiết 2 Thứ 3 lớp 1.1 môn Toán sang Thứ 4).
-3. Đảm bảo tuân thủ chương trình Giáo Dục Phổ Thông 2018 bậc tiểu học (35 tiết/tuần, Tiếng Việt ~10 tiết, Toán ~5 tiết, HĐTN ~3 tiết, GDTC ~2 tiết...).
-Trả lời ngắn gọn, lịch sự, gạch đầu dòng rõ ràng bằng tiếng Việt.
+1. Phân tích lịch dạy và các xung đột (conflicts).
+2. Đưa ra giải thích ngắn gọn bằng tiếng Việt.
+3. Nếu người dùng yêu cầu sửa lỗi (fix) hoặc hoán đổi (swap), hãy sinh ra danh sách các hành động sửa lỗi ('actions').
+
+TRẢ VỀ ĐÚNG ĐỊNH DẠNG JSON NHƯ SAU:
+{
+  "text": "Câu trả lời của bạn, giải thích lỗi và các bước khắc phục (định dạng Markdown).",
+  "actions": [
+    {
+       "type": "update",
+       "classId": "id_lớp_học",
+       "day": 2, // Thứ 2 đến Thứ 6
+       "period": 3, // Tiết 1 đến 8
+       "subjectId": "id_môn_học",
+       "teacherId": "id_giáo_viên"
+    }
+  ]
+}
+Chỉ bao gồm mảng 'actions' nếu bạn có gợi ý thay đổi cụ thể. Nếu muốn xóa 1 tiết (biến thành tự học), hãy để subjectId = "" và teacherId = "".
 `;
 
       const userContent = `
@@ -43,9 +58,11 @@ Thông tin hiện tại:
 - Số lớp: ${classes?.length || 0}
 - Số giáo viên: ${teachers?.length || 0}
 - Số xung đột hiện tại: ${conflicts?.length || 0}
-${conflicts && conflicts.length > 0 ? `Chi tiết xung đột: ${JSON.stringify(conflicts.slice(0, 5))}` : "Hiện tại không có xung đột nghiêm trọng."}
+${conflicts && conflicts.length > 0 ? `Chi tiết xung đột: ${JSON.stringify(conflicts.slice(0, 10))}` : "Hiện tại không có xung đột nghiêm trọng."}
 
-Hãy giúp tôi giải quyết hoặc đưa ra lời khuyên tối ưu nhất.
+Dữ liệu môn học: ${JSON.stringify(subjects.map((s: any) => ({id: s.id, name: s.name})))}
+
+Hãy giúp tôi giải quyết hoặc đưa ra lời khuyên tối ưu nhất (Trả về JSON format).
 `;
 
       const response = await ai.models.generateContent({
@@ -56,10 +73,18 @@ Hãy giúp tôi giải quyết hoặc đưa ra lời khuyên tối ưu nhất.
         config: {
           systemInstruction,
           temperature: 0.2,
+          responseMimeType: "application/json",
         }
       });
 
-      res.json({ text: response.text || "Không nhận được phản hồi từ AI." });
+      let responseData;
+      try {
+        responseData = JSON.parse(response.text || "{}");
+      } catch (e) {
+        responseData = { text: response.text };
+      }
+
+      res.json(responseData);
     } catch (err: any) {
       console.error("Gemini API error:", err);
       res.status(500).json({ error: err.message || "Lỗi khi kết nối với AI Gemini." });

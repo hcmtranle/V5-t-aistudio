@@ -1,0 +1,94 @@
+Total conflicts: 93
+1. [teacher_double_booked] Giáo viên Nguyễn Thị Hữu Thy bị trùng giờ dạy tại 2 lớp (1.1, 1.3) vào Thứ 2, Tiết 5.
+2. [teacher_double_booked] Giáo viên Nguyễn Thị Hữu Thy bị trùng giờ dạy tại 2 lớp (1.1, 1.3) vào Thứ 2, Tiết 6.
+3. [teacher_double_booked] Giáo viên Vũ Trần Hoàng Nhật Tiến bị trùng giờ dạy tại 2 lớp (1.1, 1.5) vào Thứ 5, Tiết 1.
+4. [teacher_double_booked] Giáo viên Phạm Lê Hoàng Thái bị trùng giờ dạy tại 2 lớp (1.6, 5.4) vào Thứ 2, Tiết 7.
+5. [teacher_double_booked] Giáo viên Phạm Thị Hồng Châu bị trùng giờ dạy tại 2 lớp (1.6, 3.2) vào Thứ 4, Tiết 7.
+6. [teacher_double_booked] Giáo viên Vũ Trần Hoàng Nhật Tiến bị trùng giờ dạy tại 2 lớp (2.2, 2.4) vào Thứ 4, Tiết 4.
+7. [teacher_double_booked] Giáo viên Phạm Lê Hoàng Thái bị trùng giờ dạy tại 3 lớp (2.2, 2.6, 3.5) vào Thứ 4, Tiết 7.
+8. [teacher_double_booked] Giáo viên Tăng Thị Minh Tâm bị trùng giờ dạy tại 2 lớp (2.2, 3.4) vào Thứ 5, Tiết 5.
+9. [teacher_double_booked] Giáo viên Tăng Thị Minh Tâm bị trùng giờ dạy tại 2 lớp (2.2, 3.4) vào Thứ 5, Tiết 6.
+10. [teacher_double_booked] Giáo viên Phạm Lê Hoàng Thái bị trùng giờ dạy tại 3 lớp (2.3, 4.3, 5.3) vào Thứ 5, Tiết 7.
+11. [teacher_double_booked] Giáo viên Tăng Thị Minh Tâm bị trùng giờ dạy tại 2 lớp (2.4, 3.3) vào Thứ 4, Tiết 5.
+12. [teacher_double_booked] Giáo viên Tăng Thị Minh Tâm bị trùng giờ dạy tại 2 lớp (2.4, 3.3) vào Thứ 4, Tiết 6.
+13. [teacher_double_booked] Giáo viên Tăng Thị Minh Tâm bị trùng giờ dạy tại 2 lớp (2.6, 3.5) vào Thứ 6, Tiết 5.
+14. [teacher_double_booked] Giáo viên Tăng Thị Minh Tâm bị trùng giờ dạy tại 2 lớp (2.6, 3.5) vào Thứ 6, Tiết 6.
+15. [teacher_double_booked] Giáo viên Lưu Thanh Phong bị trùng giờ dạy tại 2 lớp (3.5, 4.1) vào Thứ 4, Tiết 4.
+16. [teacher_double_booked] Giáo viên Khưu Thị Minh Trang bị trùng giờ dạy tại 4 lớp (3.6, 5.1, 5.2, 5.5) vào Thứ 4, Tiết 5.
+17. [teacher_double_booked] Giáo viên Khưu Thị Minh Trang bị trùng giờ dạy tại 4 lớp (3.6, 5.1, 5.2, 5.5) vào Thứ 4, Tiết 6.
+18. [teacher_double_booked] Giáo viên Phạm Lê Hoàng Thái bị trùng giờ dạy tại 2 lớp (3.6, 4.4) vào Thứ 5, Tiết 4.
+19. [teacher_double_booked] Giáo viên Nguyễn Thị Kim Phượng bị trùng giờ dạy tại 2 lớp (4.1, 4.6) vào Thứ 4, Tiết 5.
+20. [teacher_double_booked] Giáo viên Nguyễn Thị Kim Phượng bị trùng giờ dạy tại 2 lớp (4.1, 4.6) vào Thứ 4, Tiết 6.
+21. [teacher_double_booked] Giáo viên Nguyễn Thị Kim Phượng bị trùng giờ dạy tại 2 lớp (4.1, 4.2) vào Thứ 5, Tiết 3.
+22. [teacher_double_booked] Giáo viên Nguyễn Thị Kim Phượng bị trùng giờ dạy tại 3 lớp (4.1, 4.2, 4.3) vào Thứ 5, Tiết 4.
+23. [teacher_double_booked] Giáo viên Lưu Thanh Phong bị trùng giờ dạy tại 2 lớp (4.2, 5.1) vào Thứ 2, Tiết 7.
+24. [teacher_double_booked] Giáo viên Nguyễn Thị Kim Phượng bị trùng giờ dạy tại 2 lớp (4.3, 4.4) vào Thứ 5, Tiết 5.
+25. [teacher_double_booked] Giáo viên Lưu Thanh Phong bị trùng giờ dạy tại 2 lớp (4.4, 5.3) vào Thứ 3, Tiết 7.
+26. [teacher_double_booked] Giáo viên Nguyễn Thị Kim Phượng bị trùng giờ dạy tại 2 lớp (4.4, 4.5) vào Thứ 5, Tiết 6.
+27. [teacher_double_booked] Giáo viên Phạm Lê Hoàng Thái bị trùng giờ dạy tại 2 lớp (4.6, 5.5) vào Thứ 3, Tiết 5.
+28. [teacher_double_booked] Giáo viên Lưu Thanh Phong bị trùng giờ dạy tại 2 lớp (5.1, 5.4) vào Thứ 4, Tiết 7.
+29. [teacher_double_booked] Giáo viên Phạm Lê Hoàng Thái bị trùng giờ dạy tại 2 lớp (5.1, 5.2) vào Thứ 4, Tiết 8.
+30. [teacher_double_booked] Giáo viên Khưu Thị Minh Trang bị trùng giờ dạy tại 4 lớp (5.1, 5.2, 5.3, 5.4) vào Thứ 5, Tiết 4.
+31. [teacher_double_booked] Giáo viên Khưu Thị Minh Trang bị trùng giờ dạy tại 2 lớp (5.1, 5.5) vào Thứ 5, Tiết 5.
+32. [teacher_double_booked] Giáo viên Khưu Thị Minh Trang bị trùng giờ dạy tại 3 lớp (5.2, 5.3, 5.4) vào Thứ 5, Tiết 3.
+33. [missing_subject_quota] Lớp 3.1: Hiện có 36 tiết môn học thật (Định mức chuẩn: 37 môn thật + 3 tiết Tự học = 40 tiết/tuần).
+34. [missing_subject_quota] Lớp 3.5: Hiện có 36 tiết môn học thật (Định mức chuẩn: 37 môn thật + 3 tiết Tự học = 40 tiết/tuần).
+35. [missing_subject_quota] Lớp 4.1: Hiện có 37 tiết môn học thật (Định mức chuẩn: 39 môn thật + 1 tiết Tự học = 40 tiết/tuần).
+36. [missing_subject_quota] Lớp 4.2: Hiện có 37 tiết môn học thật (Định mức chuẩn: 39 môn thật + 1 tiết Tự học = 40 tiết/tuần).
+37. [missing_subject_quota] Lớp 4.3: Hiện có 37 tiết môn học thật (Định mức chuẩn: 39 môn thật + 1 tiết Tự học = 40 tiết/tuần).
+38. [missing_subject_quota] Lớp 4.4: Hiện có 37 tiết môn học thật (Định mức chuẩn: 39 môn thật + 1 tiết Tự học = 40 tiết/tuần).
+39. [missing_subject_quota] Lớp 4.5: Hiện có 37 tiết môn học thật (Định mức chuẩn: 39 môn thật + 1 tiết Tự học = 40 tiết/tuần).
+40. [missing_subject_quota] Lớp 4.6: Hiện có 37 tiết môn học thật (Định mức chuẩn: 39 môn thật + 1 tiết Tự học = 40 tiết/tuần).
+41. [missing_subject_quota] Lớp 5.1: Hiện có 37 tiết môn học thật (Định mức chuẩn: 39 môn thật + 1 tiết Tự học = 40 tiết/tuần).
+42. [missing_subject_quota] Lớp 5.2: Hiện có 37 tiết môn học thật (Định mức chuẩn: 39 môn thật + 1 tiết Tự học = 40 tiết/tuần).
+43. [missing_subject_quota] Lớp 5.3: Hiện có 37 tiết môn học thật (Định mức chuẩn: 39 môn thật + 1 tiết Tự học = 40 tiết/tuần).
+44. [missing_subject_quota] Lớp 5.4: Hiện có 37 tiết môn học thật (Định mức chuẩn: 39 môn thật + 1 tiết Tự học = 40 tiết/tuần).
+45. [missing_subject_quota] Lớp 5.5: Hiện có 37 tiết môn học thật (Định mức chuẩn: 39 môn thật + 1 tiết Tự học = 40 tiết/tuần).
+46. [linked_subject_morning] Lớp 2.1: Môn liên kết (CLB Toán Tư duy) không được xếp buổi sáng (Thứ 6, Tiết 4).
+47. [linked_subject_morning] Lớp 3.2: Môn liên kết (CLB Stem) không được xếp buổi sáng (Thứ 6, Tiết 1).
+48. [linked_subject_morning] Lớp 3.5: Môn liên kết (CLB Toán Tư duy) không được xếp buổi sáng (Thứ 5, Tiết 4).
+49. [linked_subject_morning] Lớp 4.5: Môn liên kết (CLB Kỹ năng sống) không được xếp buổi sáng (Thứ 5, Tiết 3).
+50. [linked_subject_morning] Lớp 4.5: Môn liên kết (CLB Toán Tư duy) không được xếp buổi sáng (Thứ 5, Tiết 4).
+51. [linked_subject_morning] Lớp 4.6: Môn liên kết (CLB Toán Tư duy) không được xếp buổi sáng (Thứ 5, Tiết 4).
+52. [linked_subject_morning] Lớp 5.5: Môn liên kết (CLB Toán Tư duy) không được xếp buổi sáng (Thứ 5, Tiết 4).
+53. [too_many_english_per_day] Lớp 3.2: Thứ 2 có 4 tiết Tiếng Anh (Quy định: Tối đa 2 tiết/ngày).
+54. [too_many_english_per_day] Lớp 3.5: Thứ 2 có 4 tiết Tiếng Anh (Quy định: Tối đa 2 tiết/ngày).
+55. [too_many_english_per_day] Lớp 4.1: Thứ 5 có 4 tiết Tiếng Anh (Quy định: Tối đa 2 tiết/ngày).
+56. [too_many_english_per_day] Lớp 4.3: Thứ 3 có 4 tiết Tiếng Anh (Quy định: Tối đa 2 tiết/ngày).
+57. [too_many_english_per_day] Lớp 5.1: Thứ 5 có 4 tiết Tiếng Anh (Quy định: Tối đa 2 tiết/ngày).
+58. [too_many_english_per_day] Lớp 5.4: Thứ 5 có 4 tiết Tiếng Anh (Quy định: Tối đa 2 tiết/ngày).
+59. [too_many_english_per_day] Lớp 5.5: Thứ 4 có 4 tiết Tiếng Anh (Quy định: Tối đa 2 tiết/ngày).
+60. [grade1_tv_math_rule] Lớp 1.3: Thứ 6 học 3 tiết Tiếng Việt thì KHÔNG ĐƯỢC xếp môn Toán.
+61. [linked_subject_morning] Lớp 1.3: Môn TNXH học 2 ngày liền nhau (Thứ 5 & 6). Yêu cầu cách nhau ít nhất 2 ngày.
+62. [linked_subject_morning] Lớp 2.5: Môn TNXH học 2 ngày liền nhau (Thứ 5 & 6). Yêu cầu cách nhau ít nhất 2 ngày.
+63. [linked_subject_morning] Lớp 3.1: Môn GDTC học 2 ngày liền nhau (Thứ 2 & 3). Yêu cầu cách nhau ít nhất 2 ngày.
+64. [linked_subject_morning] Lớp 4.3: Thứ 2 dồn 3 môn liên kết/CLB (Nên rải đều các thứ).
+65. [linked_subject_morning] Lớp 4.6: Thứ 5 dồn 4 môn liên kết/CLB (Nên rải đều các thứ).
+66. [linked_subject_morning] Lớp 5.2: Thứ 5 dồn 3 môn liên kết/CLB (Nên rải đều các thứ).
+67. [linked_subject_morning] Lớp 5.5: Thứ 5 dồn 3 môn liên kết/CLB (Nên rải đều các thứ).
+68. [specialist_teacher_overload] Môn TA(BN): Thứ 2, Tiết 5 có 13 lớp học đồng thời (Vượt quá số GV trong pool là 3 GV).
+69. [specialist_teacher_overload] Môn TA(BN): Thứ 2, Tiết 6 có 14 lớp học đồng thời (Vượt quá số GV trong pool là 3 GV).
+70. [specialist_teacher_overload] Môn STEM: Thứ 2, Tiết 8 có 8 lớp học đồng thời (Vượt quá số GV trong pool là 3 GV).
+71. [specialist_teacher_overload] Môn TA(BN): Thứ 3, Tiết 5 có 8 lớp học đồng thời (Vượt quá số GV trong pool là 3 GV).
+72. [specialist_teacher_overload] Môn TA(BN): Thứ 3, Tiết 6 có 8 lớp học đồng thời (Vượt quá số GV trong pool là 3 GV).
+73. [specialist_teacher_overload] Môn IC3: Thứ 3, Tiết 7 có 3 lớp học đồng thời (Vượt quá số GV trong pool là 2 GV).
+74. [specialist_teacher_overload] Môn STEM: Thứ 3, Tiết 7 có 7 lớp học đồng thời (Vượt quá số GV trong pool là 3 GV).
+75. [specialist_teacher_overload] Môn IC3: Thứ 3, Tiết 8 có 3 lớp học đồng thời (Vượt quá số GV trong pool là 2 GV).
+76. [specialist_teacher_overload] Môn Toán TD: Thứ 5, Tiết 4 có 4 lớp học đồng thời (Vượt quá số GV trong pool là 3 GV).
+77. [specialist_teacher_overload] Môn IC3: Thứ 5, Tiết 6 có 3 lớp học đồng thời (Vượt quá số GV trong pool là 2 GV).
+78. [specialist_teacher_overload] Môn IC3: Thứ 5, Tiết 7 có 3 lớp học đồng thời (Vượt quá số GV trong pool là 2 GV).
+79. [specialist_teacher_overload] Môn Toán TD: Thứ 5, Tiết 7 có 4 lớp học đồng thời (Vượt quá số GV trong pool là 3 GV).
+80. [specialist_teacher_overload] Môn CDS: Thứ 5, Tiết 7 có 3 lớp học đồng thời (Vượt quá số GV trong pool là 2 GV).
+81. [specialist_teacher_overload] Môn Toán TD: Thứ 6, Tiết 5 có 8 lớp học đồng thời (Vượt quá số GV trong pool là 3 GV).
+82. [specialist_teacher_overload] Môn Toán TD: Thứ 6, Tiết 6 có 6 lớp học đồng thời (Vượt quá số GV trong pool là 3 GV).
+83. [linked_subject_morning] Lớp 3.4: Thứ 6 có môn Toán/TV ở buổi chiều trong khi môn năng khiếu học đầu sáng.
+84. [linked_subject_morning] Lớp 4.2: Thứ 6 môn Khoa học (tiết 1) xếp trước môn cốt lõi (Toán/TV tiết 4).
+85. [linked_subject_morning] Lớp 4.3: Thứ 6 môn Khoa học (tiết 1) xếp trước môn cốt lõi (Toán/TV tiết 4).
+86. [linked_subject_morning] Lớp 4.4: Thứ 6 môn Khoa học (tiết 1) xếp trước môn cốt lõi (Toán/TV tiết 4).
+87. [linked_subject_morning] Lớp 4.5: Thứ 6 môn Khoa học (tiết 1) xếp trước môn cốt lõi (Toán/TV tiết 4).
+88. [linked_subject_morning] Lớp 4.6: Thứ 6 môn Khoa học (tiết 1) xếp trước môn cốt lõi (Toán/TV tiết 5).
+89. [linked_subject_morning] Lớp 5.1: Thứ 6 môn Khoa học (tiết 1) xếp trước môn cốt lõi (Toán/TV tiết 4).
+90. [linked_subject_morning] Lớp 5.2: Thứ 6 môn Khoa học (tiết 1) xếp trước môn cốt lõi (Toán/TV tiết 4).
+91. [linked_subject_morning] Lớp 5.3: Thứ 6 môn Khoa học (tiết 1) xếp trước môn cốt lõi (Toán/TV tiết 4).
+92. [linked_subject_morning] Lớp 5.4: Thứ 6 môn Khoa học (tiết 1) xếp trước môn cốt lõi (Toán/TV tiết 4).
+93. [linked_subject_morning] Lớp 5.5: Thứ 6 môn Khoa học (tiết 1) xếp trước môn cốt lõi (Toán/TV tiết 4).

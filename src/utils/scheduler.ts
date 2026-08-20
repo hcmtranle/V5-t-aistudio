@@ -133,26 +133,44 @@ export function evaluateAllSchoolRules(
         classId: cls.id,
       });
     }
+
+    // Khối 1 & 2 tuyệt đối không có Tiết 8
+    if (cls.grade <= 2) {
+      const p8Slots = classSlots.filter(s => s.period === 8);
+      p8Slots.forEach(s => {
+        r02Violations.push({
+          id: `r02_p8_${cls.id}_${s.day}`,
+          ruleCode: 'R02',
+          type: 'missing_subject_quota',
+          severity: 'error',
+          message: `Lớp ${cls.name}: Khối 1-2 tuyệt đối KHÔNG có Tiết 8 (Đang xếp Thứ ${s.day}).`,
+          classId: cls.id,
+          day: s.day,
+          period: 8,
+        });
+      });
+    }
   });
 
   ruleResults.push({
     code: 'R02',
-    name: 'Định mức môn học & Tiết Tự học chuẩn 5 Khối',
+    name: 'Định mức 5 Khối & Khối 1-2 Không Tiết 8',
     category: 'hard',
-    description: 'K1-2: 35 môn thật (0 Tự học, 7t/ngày); K3: 37 môn thật (có CN 1t) + 3 Tự học = 40t (8t/ngày); K4-5: 39 môn thật + 1 Tự học = 40t (8t/ngày).',
+    description: 'K1-2: 35t (Tuyệt đối không Tiết 8); K3: 37t + 3 Tự học; K4-5: 39t + 1 Tự học.',
     status: r02Violations.length === 0 ? 'passed' : 'failed',
     violationCount: r02Violations.length,
     violations: r02Violations,
   });
 
-  // --- R03: Chào cờ cố định T2-T1 ---
+  // --- R03: Chào cờ cố định T2-T1 & Cấm Tiếng Anh/IC3 T2-T2 ---
   const r03Violations: ScheduleConflict[] = [];
   classes.forEach((cls) => {
-    const s = slots.find((sl) => sl.classId === cls.id && sl.day === 2 && sl.period === 1);
-    const sub = s ? subjectMap.get(s.subjectId) : null;
-    if (!sub || (sub.code !== 'HĐTN(CC)' && sub.isHdTnSubtype !== 'chao_co')) {
+    // 1. Chào cờ T1
+    const s1 = slots.find((sl) => sl.classId === cls.id && sl.day === 2 && sl.period === 1);
+    const sub1 = s1 ? subjectMap.get(s1.subjectId) : null;
+    if (!sub1 || (sub1.code !== 'HĐTN(CC)' && sub1.isHdTnSubtype !== 'chao_co')) {
       r03Violations.push({
-        id: `r03_${cls.id}`,
+        id: `r03_cc_${cls.id}`,
         ruleCode: 'R03',
         type: 'linked_subject_morning',
         severity: 'error',
@@ -162,13 +180,31 @@ export function evaluateAllSchoolRules(
         period: 1,
       });
     }
+    
+    // 2. Không TA/IC3 ở T2
+    const s2 = slots.find((sl) => sl.classId === cls.id && sl.day === 2 && sl.period === 2);
+    if (s2) {
+      const sub2 = subjectMap.get(s2.subjectId);
+      if (sub2 && (englishCodes.includes(sub2.code) || sub2.code.startsWith('TA') || sub2.code === 'IC3')) {
+        r03Violations.push({
+          id: `r03_t2_${cls.id}`,
+          ruleCode: 'R03',
+          type: 'linked_subject_morning',
+          severity: 'error',
+          message: `Lớp ${cls.name}: Tiết 2 Thứ 2 tuyệt đối KHÔNG xếp ${sub2.name} (Quy định: Cấm Tiếng Anh các loại và IC3).`,
+          classId: cls.id,
+          day: 2,
+          period: 2,
+        });
+      }
+    }
   });
 
   ruleResults.push({
     code: 'R03',
-    name: 'Chào cờ cố định sáng Thứ 2 (Tiết 1)',
+    name: 'Chào cờ T2-T1 & Cấm TA/IC3 T2-T2',
     category: 'hard',
-    description: 'Tất cả 29 lớp bắt buộc học HĐTN Chào cờ vào Thứ 2, Tiết 1 do TPT Lê Phạm Yến Nhí điều hành.',
+    description: 'Tất cả 29 lớp học Chào cờ vào Thứ 2 Tiết 1. Tiết 2 Thứ 2 tuyệt đối KHÔNG xếp Tiếng Anh (các loại) và IC3.',
     status: r03Violations.length === 0 ? 'passed' : 'failed',
     violationCount: r03Violations.length,
     violations: r03Violations,
@@ -220,36 +256,57 @@ export function evaluateAllSchoolRules(
     violations: r04Violations,
   });
 
-  // --- R05: HĐTN Sinh hoạt lớp (SHL) xếp Thứ 6 tiết cuối ---
+  // --- R05: HĐTN Sinh hoạt lớp (SHL) cố định Thứ 6 (Chiều) ---
   const r05Violations: ScheduleConflict[] = [];
   classes.forEach((cls) => {
-    const friSlots = slots
-      .filter((s) => s.classId === cls.id && s.day === 6)
-      .sort((a, b) => a.period - b.period);
-
-    const shlSlot = friSlots.find((s) => {
+    const shlSlots = slots.filter((s) => {
       const sub = subjectMap.get(s.subjectId);
-      return sub?.code === 'HĐTN(SHL)' || sub?.isHdTnSubtype === 'shl';
+      return s.classId === cls.id && (sub?.code === 'HĐTN(SHL)' || sub?.isHdTnSubtype === 'shl');
     });
-
-    if (!shlSlot) {
+    
+    if (shlSlots.length === 0) {
       r05Violations.push({
         id: `r05_missing_${cls.id}`,
         ruleCode: 'R05',
         type: 'missing_subject_quota',
         severity: 'error',
-        message: `Lớp ${cls.name}: Chưa có tiết HĐTN Sinh hoạt lớp vào Thứ Sáu.`,
+        message: `Lớp ${cls.name}: Chưa có tiết HĐTN Sinh hoạt lớp.`,
         classId: cls.id,
-        day: 6,
+      });
+    } else {
+      shlSlots.forEach(s => {
+         if (s.day !== 6) {
+           r05Violations.push({
+               id: `r05_day_${cls.id}_${s.day}`,
+               ruleCode: 'R05',
+               type: 'linked_subject_morning',
+               severity: 'error',
+               message: `Lớp ${cls.name}: HĐTN(SHL) đang xếp Thứ ${s.day} (Quy định: Cố định Thứ 6).`,
+               classId: cls.id,
+               day: s.day,
+               period: s.period,
+           });
+         } else if (s.period < 5) {
+           r05Violations.push({
+               id: `r05_period_${cls.id}_${s.period}`,
+               ruleCode: 'R05',
+               type: 'linked_subject_morning',
+               severity: 'error',
+               message: `Lớp ${cls.name}: HĐTN(SHL) Thứ 6 phải xếp buổi chiều (Tiết 5-8), hiện đang xếp sáng (Tiết ${s.period}).`,
+               classId: cls.id,
+               day: 6,
+               period: s.period,
+           });
+         }
       });
     }
   });
 
   ruleResults.push({
     code: 'R05',
-    name: 'HĐTN Sinh hoạt lớp (SHL) vào Thứ 6',
+    name: 'HĐTN(SHL) cố định Thứ 6 (Buổi chiều)',
     category: 'hard',
-    description: 'GVCN dạy HĐTN Sinh hoạt lớp vào Thứ 6, bố trí ở tiết cuối có môn học.',
+    description: 'Cố định Thứ 6. Được linh động xếp vào bất kỳ tiết nào trong buổi chiều (T5-T8) để tránh xung đột Câu lạc bộ.',
     status: r05Violations.length === 0 ? 'passed' : 'failed',
     violationCount: r05Violations.length,
     violations: r05Violations,
@@ -359,7 +416,7 @@ export function evaluateAllSchoolRules(
     violations: r08Violations,
   });
 
-  // --- R09: IC3 phải 2 tiết liền nhau buổi chiều ---
+  // --- R09: IC3 phải 2 tiết liền (chiều) & Không trùng ngày Tin học ---
   const r09Violations: ScheduleConflict[] = [];
   classes.filter((c) => c.grade >= 3).forEach((cls) => {
     const ic3Slots = slots
@@ -387,13 +444,31 @@ export function evaluateAllSchoolRules(
         });
       }
     }
+
+    // Không học chung ngày Tin học
+    for (let day = 2; day <= 6; day++) {
+        const daySlots = slotsByClassDay.get(`${cls.id}_${day}`) || [];
+        const hasIC3 = daySlots.some(s => subjectMap.get(s.subjectId)?.code === 'IC3');
+        const hasTinHoc = daySlots.some(s => subjectMap.get(s.subjectId)?.code === 'Tin học');
+        if (hasIC3 && hasTinHoc) {
+             r09Violations.push({
+                id: `r09_ic3_tin_${cls.id}_${day}`,
+                ruleCode: 'R09',
+                type: 'linked_subject_morning',
+                severity: 'error',
+                message: `Lớp ${cls.name}: Thứ ${day} học cả IC3 và Tin học. Tuyệt đối không xếp chung trong cùng 1 ngày.`,
+                classId: cls.id,
+                day,
+             });
+        }
+    }
   });
 
   ruleResults.push({
     code: 'R09',
-    name: 'Tin học IC3 phải xếp 2 tiết liền nhau (chiều)',
+    name: 'IC3 chiều liền tiết & Cấm học cùng ngày Tin học',
     category: 'hard',
-    description: 'Môn IC3 (Khối 3, 4, 5) xếp đúng 1 buổi/tuần × 2 tiết liền nhau vào buổi chiều tại phòng máy.',
+    description: 'IC3 xếp đúng 1 buổi/tuần × 2 tiết liền nhau buổi chiều. Tuyệt đối không xếp chung IC3 và Tin học trong cùng 1 ngày.',
     status: r09Violations.length === 0 ? 'passed' : 'failed',
     violationCount: r09Violations.length,
     violations: r09Violations,
@@ -809,40 +884,51 @@ export function evaluateAllSchoolRules(
     violations: r19Violations,
   });
 
-  // --- R20: SHL ưu tiên tiết cuối của ngày Thứ 6 ---
+  // --- R20: Quy tắc Tự học (Khối 3-5) chiều & max 1/ngày ---
   const r20Violations: ScheduleConflict[] = [];
   classes.forEach((cls) => {
-    const friSlots = slots
-      .filter((s) => s.classId === cls.id && s.day === 6)
-      .sort((a, b) => a.period - b.period);
-
-    const shlSlot = friSlots.find((s) => {
-      const sub = subjectMap.get(s.subjectId);
-      return sub?.code === 'HĐTN(SHL)' || sub?.isHdTnSubtype === 'shl';
-    });
-
-    if (shlSlot) {
-      const maxPeriod = Math.max(...friSlots.map((s) => s.period));
-      if (shlSlot.period < maxPeriod) {
+    const tuHocSlots = slots.filter((s) => s.classId === cls.id && subjectMap.get(s.subjectId)?.code === 'Tự học');
+    
+    // Khuyến nghị xếp chiều
+    tuHocSlots.forEach((s) => {
+      if (s.period < 5) {
         r20Violations.push({
-          id: `r20_${cls.id}`,
+          id: `r20_s_${cls.id}_${s.day}_${s.period}`,
           ruleCode: 'R20',
           type: 'linked_subject_morning',
           severity: 'warning',
-          message: `Lớp ${cls.name}: Tiết SHL xếp ở Tiết ${shlSlot.period}, trong khi lớp vẫn còn môn sau đó (Tiết ${maxPeriod}).`,
+          message: `Lớp ${cls.name}: Tiết Tự học xếp vào buổi sáng (Thứ ${s.day}, Tiết ${s.period}). Nên lấp chỗ trống buổi chiều.`,
           classId: cls.id,
-          day: 6,
-          period: shlSlot.period,
+          day: s.day,
+          period: s.period,
         });
+      }
+    });
+
+    // Khối 3: max 1 tiết/ngày
+    if (cls.grade === 3) {
+      for (let day = 2; day <= 6; day++) {
+        const dayTuHoc = tuHocSlots.filter(s => s.day === day);
+        if (dayTuHoc.length > 1) {
+          r20Violations.push({
+            id: `r20_d_${cls.id}_${day}`,
+            ruleCode: 'R20',
+            type: 'linked_subject_morning',
+            severity: 'error',
+            message: `Lớp ${cls.name}: Thứ ${day} xếp ${dayTuHoc.length} tiết Tự học (Khối 3 tối đa 1 tiết/ngày để xen kẽ).`,
+            classId: cls.id,
+            day,
+          });
+        }
       }
     }
   });
 
   ruleResults.push({
     code: 'R20',
-    name: 'HĐTN Sinh hoạt lớp ưu tiên tiết cuối',
+    name: 'Quy cách Tự học (Khối 3, 4, 5)',
     category: 'soft',
-    description: 'Ưu tiên xếp SHL vào tiết cuối cùng của buổi chiều Thứ 6 (Tiết 7 cho Khối 1-2, Tiết 8 cho Khối 3-5).',
+    description: 'Tự học xếp buổi chiều để lấp chỗ trống. Khối 3 (3 tiết/tuần) phải xếp xen kẽ, tối đa 1 tiết Tự học/ngày.',
     status: r20Violations.length === 0 ? 'passed' : 'warning',
     violationCount: r20Violations.length,
     violations: r20Violations,
@@ -887,5 +973,5 @@ export function autoGenerateSchedule(
   subjects: Subject[],
   teachers: Teacher[]
 ): ScheduleSlot[] {
-  return generatePristineSchedule(classes, subjects, teachers);
+  return generatePristineSchedule();
 }

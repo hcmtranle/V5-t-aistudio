@@ -44,11 +44,9 @@ export const ShareLinkModal: React.FC<ShareLinkModalProps> = ({
 
   if (!isOpen) return null;
 
-  // Ensure public URL without admin lock (convert ais-dev- to ais-pre-)
-  let rawOrigin = typeof window !== 'undefined' ? window.location.origin : '';
-  if (rawOrigin.includes('ais-dev-')) {
-    rawOrigin = rawOrigin.replace('ais-dev-', 'ais-pre-');
-  }
+  // Ensure we use the exact current URL. 
+  // If they are in dev, it's ais-dev. If they are in public, it's ais-pre.
+  const rawOrigin = typeof window !== 'undefined' ? window.location.origin : '';
   const baseUrl = typeof window !== 'undefined' ? `${rawOrigin}${window.location.pathname}` : '';
 
   const generalTeacherUrl = `${baseUrl}?view=teacher`;
@@ -76,10 +74,10 @@ export const ShareLinkModal: React.FC<ShareLinkModalProps> = ({
             </div>
             <div>
               <h2 className="text-base font-bold flex items-center gap-2">
-                Chia Sẻ Thời Khóa Biểu Cho Bất Kỳ Ai (Không Cần Đăng Nhập)
+                Chia Sẻ Thời Khóa Biểu Cho Bất Kỳ Ai
               </h2>
               <p className="text-xs text-indigo-100 mt-0.5">
-                Bất kỳ giáo viên, phụ huynh hoặc học sinh nào mở link đều xem & in được ngay
+                Mở link để xem lịch (Yêu cầu phải Share ứng dụng trước)
               </p>
             </div>
           </div>
@@ -94,6 +92,27 @@ export const ShareLinkModal: React.FC<ShareLinkModalProps> = ({
 
         {/* Modal Body */}
         <div className="p-6 space-y-5 overflow-y-auto">
+          {rawOrigin.includes('ais-dev-') && (
+            <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 flex items-start gap-3">
+              <Sparkles className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+              <div className="text-xs text-rose-950 space-y-1">
+                <p className="font-bold text-rose-900 text-sm">
+                  ⚠️ CẢNH BÁO QUAN TRỌNG: Link hiện tại sẽ bị lỗi 404 hoặc bắt đăng nhập!
+                </p>
+                <p className="text-rose-800">
+                  Thầy đang mở bảng chia sẻ ở chế độ <strong>Viết Code (Dev)</strong>. Nếu copy link lúc này, người khác mở sẽ bị lỗi <strong>"Page not found"</strong> hoặc yêu cầu đăng nhập.
+                </p>
+                <p className="font-bold text-rose-900 mt-2">Cách khắc phục:</p>
+                <ul className="list-decimal list-inside space-y-1 text-rose-900/90 font-medium ml-1">
+                  <li>Đóng bảng này lại.</li>
+                  <li>Nhìn lên góc <strong>trên cùng bên phải</strong> màn hình AI Studio, bấm vào nút <strong>Share</strong> (Chia sẻ).</li>
+                  <li>Mở đường link Public (link có chữ <code>ais-pre</code>) mà hệ thống vừa tạo.</li>
+                  <li>Tại trang web mới mở ra, bấm lại nút <strong>"Gửi Giáo Viên"</strong> để lấy link chuẩn!</li>
+                </ul>
+              </div>
+            </div>
+          )}
+
           {/* Public Access Badge */}
           <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-start gap-3">
             <Globe className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />

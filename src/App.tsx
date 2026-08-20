@@ -453,6 +453,7 @@ export default function App() {
             classes={classes}
             subjects={subjects}
             teachers={teachers}
+            schoolInfo={schoolInfo}
             onSave={(newSlots) => setSlots(newSlots)}
             onExit={() => setActiveTab('master')}
           />
